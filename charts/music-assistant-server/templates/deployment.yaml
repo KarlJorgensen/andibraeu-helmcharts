@@ -88,9 +88,8 @@ spec:
           persistentVolumeClaim:
             claimName: {{ .Release.Name }}-pvc
         {{- with .Values.extraVolumes }}
-          {{- . | toYaml | nindent 8}}
+          {{- . | toYaml | nindent 8 }}
         {{- end }}
-
       {{- with .Values.priorityClassName }}
       priorityClassName: {{ . }}
       {{- end }}
