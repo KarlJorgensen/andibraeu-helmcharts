@@ -21,6 +21,10 @@ spec:
         - name: music-assistant
           image: "{{ .Values.image.repository }}:{{ if .Values.image.tag }}{{ .Values.image.tag }}{{ else }}{{ .Chart.AppVersion }}{{ end }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.resources }}
+          resources:
+            {{- . | toYaml | nindent 12 }}
+          {{- end }}
           ports:
             - containerPort: 8095
             - containerPort: 8097
@@ -34,6 +38,10 @@ spec:
         - name: oauth2-proxy
           image: "{{ .Values.oauth2Proxy.image.repository }}:{{ .Values.oauth2Proxy.image.tag }}"
           imagePullPolicy: {{ .Values.oauth2Proxy.image.pullPolicy }}
+          {{- with .Values.oauth2Proxy.resources }}
+          resources:
+            {{- . | toYaml | nindent 12 }}
+          {{- end }}
           args:
             - --upstream=http://127.0.0.1:8095
             - --http-address=0.0.0.0:4180
@@ -83,10 +91,6 @@ spec:
           {{- . | toYaml | nindent 8}}
         {{- end }}
 
-      {{- with .Values.resources }}
-      resources:
-        {{- . | toYaml | nindent 8 }}
-      {{- end }}
       {{- with .Values.priorityClassName }}
       priorityClassName: {{ . }}
       {{- end }}
