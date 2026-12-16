@@ -57,4 +57,19 @@ persistence:
   size: 10Gi
   mountPath: /data
   accessMode: ReadWriteOnce
-  storageClass: "" 
+  storageClass: ""
+
+# Extra volumes to define in the deployment.
+#
+# Useful if there are existing PVCs containing music which can be
+# configured "Filesystem (local disk)" Music Sources in Music
+# Assistant
+extraVolumes: []
+
+# Extra volume mounts for the pod
+extraVolumeMounts: []
+
+priorityClassName: ""
+
+# Resource requests/limits for the pod
+resources: {}
