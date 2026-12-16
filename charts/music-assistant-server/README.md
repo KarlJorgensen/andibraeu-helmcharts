@@ -148,6 +148,18 @@ When you set `hostNetwork: true`, the container will run directly on the host ne
 
 Note, however, that this may have security implications and in multi-node clusters, the application will only be accessible on the specific node where the pod is running.
 
+If `hostNetwork: true` is set, then it is often useful to have some control over which node the pod is scheduled on - see "Pod Scheduling" below.
+
+## Pod Scheduling
+
+`nodeName` can be specified to force the pod to be scheduled on a specific node.  This may be useful if you have a never-changing set of nodes.
+
+For more granular control, `nodeSelector` and `affinity` can be
+specified; these are more expressive and will work even when nodes are
+added/removed.
+
+See https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/ for details.
+
 ## Extra Volumes / VolumeMounts
 
 Additional volumes can be mounted into the music-assistant-server pod with `extraVolumes` and `extraVolumeMounts`. These can be used for making files available to Music Assistant.

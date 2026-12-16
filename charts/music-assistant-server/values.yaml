@@ -74,5 +74,19 @@ extraVolumes: []
 # Extra volume mounts for the pod
 extraVolumeMounts: []
 
+# Priority Class name for the pod ( https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass )
 priorityClassName: ""
 
+# nodeName: Explicitly specify which node the pod should be scheduled on.
+#
+# Generally discourage as `nodeSelector`/`affinity` is more expressive and maintainable.
+# https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+nodeName: ""
+
+# nodeSelector can be used for restricting which nodes the pod can be scheduled on.
+# https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+nodeSelector: {}
+
+# affinity: more expressive way of describing which nodes the pod can (not) be scheduled on.
+# https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+affinity: {}
