@@ -27,6 +27,9 @@ spec:
           volumeMounts:
             - name: data-storage
               mountPath: {{ .Values.persistence.mountPath }}
+          {{- with .Values.extraVolumeMounts }}
+            {{- . | toYaml | nindent 12 }}
+          {{- end }}
       {{- if .Values.oauth2Proxy.enabled }}
         - name: oauth2-proxy
           image: "{{ .Values.oauth2Proxy.image.repository }}:{{ .Values.oauth2Proxy.image.tag }}"
@@ -75,4 +78,15 @@ spec:
       volumes:
         - name: data-storage
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-pvc 
+            claimName: {{ .Release.Name }}-pvc
+        {{- with .Values.extraVolumes }}
+          {{- . | toYaml | nindent 8}}
+        {{- end }}
+
+      {{- with .Values.resources }}
+      resources:
+        {{- . | toYaml | nindent 8 }}
+      {{- end }}
+      {{- with .Values.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
