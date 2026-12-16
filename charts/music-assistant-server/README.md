@@ -138,7 +138,6 @@ When both `oauth2Proxy.enabled: true` and `ingress.enabled: true` are set:
 1. The `oauth2-proxy` container is started in the Deployment.
 2. The Ingress routes traffic to the OAuth2 Proxy (port 4180).
 3. The OAuth2 Proxy forwards traffic to the internal Music Assistant port (8095) after successful authentication.
-```
 
 ## Host Network
 
@@ -149,6 +148,31 @@ When you set `hostNetwork: true`, the container will run directly on the host ne
 
 Note, however, that this may have security implications and in multi-node clusters, the application will only be accessible on the specific node where the pod is running.
 
+## Extra Volumes / VolumeMounts
+
+Additional volumes can be mounted into the music-assistant-server pod with `extraVolumes` and `extraVolumeMounts`. These can be used for making files available to Music Assistant.
+
+These follow the normal semantics for `pod.spec.volumes` and `pod.spec.containers.volumeMounts` - e.g.
+
+```yaml
+extraVolumes:
+  - name: my-music
+    persistentVolumeClaim:
+      claimName: my-music-pvc
+  - name: shared-music
+    nfs:
+	  server: my-nfs-server.lan
+	  path: /shared/music
+
+extraVolumeMounts:
+  - name: my-music
+    mountPath: /music/mine
+  - name: shared-music
+    mountPath: /music/shared
+```
+
+If the mounted file systems contain music files, then adding a "Filesystem (local disk)" Music Source in the app (giving the directory - e.g. `/music`) will make the music visible in Music Assistant.
+
 ## Automated Updates
 
 This chart is configured to work with Renovate for automated updates. When a new version of Music Assistant is released:
@@ -157,4 +181,4 @@ This chart is configured to work with Renovate for automated updates. When a new
 2. Renovate will increment the chart's `version` in the same pull request
 3. The deployment will use the new appVersion as the default image tag when no specific tag is provided
 
-This ensures your chart always stays up-to-date with the latest Music Assistant releases. 
+This ensures your chart always stays up-to-date with the latest Music Assistant releases.
