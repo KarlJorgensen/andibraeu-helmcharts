@@ -6,6 +6,9 @@ image:
   tag: ""
   pullPolicy: IfNotPresent
 
+# Resource requests/limits for the music-assistant-server container
+resources: {}
+
 service:
   type: ClusterIP
   ports:
@@ -51,6 +54,8 @@ oauth2Proxy:
     clientSecret: ""
     cookieSecret: ""
   secretRef: ""  # Set to an existing Kubernetes Secret name if secrets should be used
+  # Resource requests/limits for the oauth2-proxy container
+  resources: {}
 
 persistence:
   enabled: true
@@ -71,5 +76,3 @@ extraVolumeMounts: []
 
 priorityClassName: ""
 
-# Resource requests/limits for the pod
-resources: {}

@@ -173,6 +173,32 @@ extraVolumeMounts:
 
 If the mounted file systems contain music files, then adding a "Filesystem (local disk)" Music Source in the app (giving the directory - e.g. `/music`) will make the music visible in Music Assistant.
 
+## Resources
+
+Resource requests/limits can be specified the main `music-assistant` container - e.g.:
+
+```yaml
+resources:
+  requests:
+    cpu: 500m
+	memory: 550Mi
+  limits:
+    cpu: 2
+	memory: 1Gi
+```
+
+If `oauth2Proxy.enabled` is set, then resources for the `oauth2-proxy` container can be specified too - e.g.:
+
+```yaml
+oauth2Proxy:
+  enabled: true
+  resources:
+    requests:
+	  cpu: 50m
+	limits:
+	  cpu: 1
+```
+
 ## Automated Updates
 
 This chart is configured to work with Renovate for automated updates. When a new version of Music Assistant is released:
