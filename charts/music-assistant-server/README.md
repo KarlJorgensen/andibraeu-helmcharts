@@ -185,6 +185,8 @@ extraVolumeMounts:
 
 If the mounted file systems contain music files, then adding a "Filesystem (local disk)" Music Source in the app (giving the directory - e.g. `/music`) will make the music visible in Music Assistant.
 
+If you plan (or expect) to have multiple volumes, it may be beneficial to coalesce them into _one_ Music Source in Music Assistant. Simply mount the volumes under a common root (e.g. `/music/something` and `/music/something-else`), and then a _single_ Music Source using the directory `/music` can suffice.
+
 ## Resources
 
 Resource requests/limits can be specified the main `music-assistant` container - e.g.:
